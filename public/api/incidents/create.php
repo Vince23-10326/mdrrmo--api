@@ -2,14 +2,17 @@
 
 // Allow requests from the current MDRRMO Hatchable website.
 
-$allowedOrigins = [
-    'https://mdrrmo-constituents-b99i.hatchable.site'
-];
+
+// CORS configuration
+$allowedOrigin = 'https://mdrrmo-constituents-b99i.hatchable.site';
+
+header_remove('Access-Control-Allow-Origin');
+header_remove('Access-Control-Allow-Credentials');
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
-if (in_array($origin, $allowedOrigins, true)) {
-    header('Access-Control-Allow-Origin: ' . $origin);
+if ($origin === $allowedOrigin) {
+    header('Access-Control-Allow-Origin: ' . $allowedOrigin);
     header('Vary: Origin');
 }
 
@@ -20,6 +23,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(204);
     exit;
 }
+
+header('Content-Type: application/json; charset=utf-8');
+
 
 
 
