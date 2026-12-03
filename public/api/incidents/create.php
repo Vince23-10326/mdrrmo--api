@@ -1,33 +1,29 @@
 <?php
+declare(strict_types=1);
 
-// Allow requests from the current MDRRMO Hatchable website.
-
-
-// CORS configuration
-$allowedOrigin = 'https://mdrrmo-constituents-b99i.hatchable.site';
-
-header_remove('Access-Control-Allow-Origin');
-header_remove('Access-Control-Allow-Credentials');
-
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-
-if ($origin === $allowedOrigin) {
-    header('Access-Control-Allow-Origin: ' . $allowedOrigin);
-    header('Vary: Origin');
-}
-
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Accept');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(204);
-    exit;
-}
+/**
+* MDRRMO Emergency Reporting API
+* POST /api/incidents/create.php
+*
+* Inserts an emergency report into public.emergency_incidents.
+* Creates the required PostGIS geom value from longitude/latitude.
+*/
 
 header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Origin: https://mdrrmo-constituents-b99i.hatchable.site');
+header('Access-Control-Allow-Methods: POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization');
+header('Access-Control-Max-Age: 86400');
 
-
-
+function respond(int $status, array $data): never
+{
+   http_response_code($status);
+   echo json_encode(
+       $data,
+       JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+   );
+   exit;
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
    http_response_code(204);
